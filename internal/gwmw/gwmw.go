@@ -33,6 +33,8 @@ type Info struct {
 	Stream   bool   `json:"stream"`
 	Path     string `json:"path"`
 	Agent    string `json:"agent,omitempty"`
+	// Kind is set by the host for its own compaction, never by request metadata.
+	Kind string `json:"kind,omitempty"`
 	// Caller is the agent the request came from, here or on the first of
 	// the magpies that passed it on: what a plugin's chat.headers is told
 	// as input.caller. nil when no agent is known.
